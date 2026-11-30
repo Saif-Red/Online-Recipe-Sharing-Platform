@@ -97,15 +97,13 @@ public class CollectionDetailsServlet extends BaseServlet {
             );
 
         } catch (DataAccessException e) {
-
-            request.setAttribute(
-                    "error",
-                    e.getMessage()
+            showServerError(
+                    request,
+                    response,
+                    "Could not load collection details.",
+                    e,
+                    "This collection could not be loaded right now. Please try again."
             );
-
-            request.getRequestDispatcher(
-                    "/WEB-INF/views/collection-details.jsp"
-            ).forward(request, response);
         }
     }
 

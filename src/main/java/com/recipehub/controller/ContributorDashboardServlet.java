@@ -46,16 +46,12 @@ public class ContributorDashboardServlet extends BaseServlet {
             ).forward(request, response);
 
         } catch (DataAccessException e) {
-
-            e.printStackTrace();
-
-            setFlash(
+            showServerError(
                     request,
-                    "Your recipes could not be loaded."
-            );
-
-            response.sendRedirect(
-                    request.getContextPath() + "/feed"
+                    response,
+                    "Could not load the contributor dashboard.",
+                    e,
+                    "Your recipes could not be loaded right now. Please try again."
             );
         }
     }

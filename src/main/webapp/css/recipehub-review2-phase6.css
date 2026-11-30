@@ -1,0 +1,110 @@
+
+
+/* =========================================================
+   ADVANCED RECIPE DISCOVERY
+   ========================================================= */
+.advanced-filters {
+    margin: 22px 0 28px;
+    padding: 22px;
+    border: 1px solid #e8e1d8;
+    border-radius: 18px;
+    background: #fffdf9;
+    box-shadow: 0 8px 24px rgba(51, 43, 34, 0.05);
+}
+
+.advanced-filters-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.advanced-filters-heading h2 {
+    margin: 4px 0 0;
+    font-size: 20px;
+}
+
+.advanced-filter-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr)) auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.advanced-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #51483f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.advanced-filter-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #ddd4ca;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #27231f;
+    font: inherit;
+}
+
+.advanced-filter-field select:focus {
+    outline: 2px solid rgba(39, 126, 119, 0.22);
+    border-color: #277e77;
+}
+
+.advanced-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+}
+
+.advanced-filter-actions .btn {
+    white-space: nowrap;
+}
+
+.advanced-filter-actions .text-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .advanced-filter-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .advanced-filters {
+        padding: 16px;
+        margin: 18px 0 22px;
+    }
+
+    .advanced-filters-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .advanced-filter-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .advanced-filter-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .advanced-filter-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .advanced-filter-actions .text-btn {
+        text-align: center;
+    }
+}

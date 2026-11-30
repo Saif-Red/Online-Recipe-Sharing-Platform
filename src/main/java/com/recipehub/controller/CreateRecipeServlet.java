@@ -229,12 +229,11 @@ public class CreateRecipeServlet extends BaseServlet {
             );
 
         } catch (DataAccessException e) {
-
-            e.printStackTrace();
+            logServerError("Could not save the submitted recipe.", e);
 
             setFlash(
                     request,
-                    "The recipe could not be saved because of a database error."
+                    "The recipe could not be saved right now. Please try again."
             );
 
             response.sendRedirect(

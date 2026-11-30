@@ -8,7 +8,7 @@ public class LoginQueryTest {
 
     public static void main(String[] args) {
 
-        String email = "admin@recipehub.local";
+        String email = "red@recipehub.local";
 
         String sql = "SELECT * FROM users WHERE email = ? AND active = TRUE";
 

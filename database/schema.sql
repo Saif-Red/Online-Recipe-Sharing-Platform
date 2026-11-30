@@ -8,7 +8,7 @@ CREATE TABLE users (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
-    password_hash CHAR(64) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
     role ENUM('ADMIN', 'CONTRIBUTOR', 'EXPLORER') NOT NULL DEFAULT 'EXPLORER',
     bio VARCHAR(500),
     avatar_url VARCHAR(500),

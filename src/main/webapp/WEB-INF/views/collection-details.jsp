@@ -1,6 +1,7 @@
 <%@ page import="com.recipehub.model.Collection" %>
 <%@ page import="com.recipehub.model.Recipe" %>
 <%@ page import="java.util.List" %>
+<%@ page import="com.recipehub.util.HtmlUtil" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 
 <%
@@ -33,7 +34,7 @@ session.removeAttribute("flashMessage");
     >
 
     <title>
-        <%= collection.getName() %> - RecipeHub
+        <%= HtmlUtil.escapeHtml(collection.getName()) %> - RecipeHub
     </title>
 
     <link
@@ -60,7 +61,7 @@ session.removeAttribute("flashMessage");
     <% if (flashMessage != null) { %>
 
         <div class="success-message">
-            <%= flashMessage %>
+            <%= HtmlUtil.escapeHtml(flashMessage) %>
         </div>
 
     <% } %>
@@ -79,21 +80,21 @@ session.removeAttribute("flashMessage");
             </p>
 
             <h1>
-                <%= collection.getName() %>
+                <%= HtmlUtil.escapeHtml(collection.getName()) %>
             </h1>
 
             <% if (collection.getDescription() != null
                     && !collection.getDescription().isBlank()) { %>
 
                 <p class="muted">
-                    <%= collection.getDescription() %>
+                    <%= HtmlUtil.escapeHtml(collection.getDescription()) %>
                 </p>
 
             <% } %>
 
             <span class="collection-meta">
-                <%= recipes.size() %>
-                saved recipe<%= recipes.size() == 1 ? "" : "s" %>
+                <%= HtmlUtil.escapeHtml(recipes.size()) %>
+                saved recipe<%= HtmlUtil.escapeHtml(recipes.size() == 1 ? "" : "s") %>
             </span>
 
         </div>
@@ -135,47 +136,47 @@ session.removeAttribute("flashMessage");
                 <article class="saved-recipe-card">
 
                     <img
-                            src="<%= recipe.getImageUrl() %>"
-                            alt="<%= recipe.getTitle() %>"
+                            src="<%= HtmlUtil.escapeHtml(HtmlUtil.safeImageUrl(recipe.getImageUrl(), request.getContextPath())) %>"
+                            alt="<%= HtmlUtil.escapeHtml(recipe.getTitle()) %>"
                             class="saved-recipe-image"
                     >
 
                     <div class="saved-recipe-content">
 
                         <p class="eyebrow">
-                            <%= recipe.getCuisine() %>
+                            <%= HtmlUtil.escapeHtml(recipe.getCuisine()) %>
                             ·
-                            <%= recipe.getDifficulty()
+                            <%= HtmlUtil.escapeHtml(recipe.getDifficulty()
                                     .name()
-                                    .toLowerCase() %>
+                                    .toLowerCase()) %>
                         </p>
 
                         <h2>
-                            <%= recipe.getTitle() %>
+                            <%= HtmlUtil.escapeHtml(recipe.getTitle()) %>
                         </h2>
 
                         <p class="saved-recipe-description">
-                            <%= recipe.getDescription() %>
+                            <%= HtmlUtil.escapeHtml(recipe.getDescription()) %>
                         </p>
 
                         <div class="saved-recipe-meta">
 
                             <span>
                                 ★
-                                <%= String.format(
+                                <%= HtmlUtil.escapeHtml(String.format(
                                         "%.1f",
                                         recipe.getAverageRating()
-                                ) %>
+                                )) %>
                             </span>
 
                             <span>
-                                <%= recipe.getPrepMinutes()
-                                        + recipe.getCookMinutes() %>
+                                <%= HtmlUtil.escapeHtml(recipe.getPrepMinutes()
+                                        + recipe.getCookMinutes()) %>
                                 min
                             </span>
 
                             <span>
-                                <%= recipe.getServings() %>
+                                <%= HtmlUtil.escapeHtml(recipe.getServings()) %>
                                 servings
                             </span>
 
@@ -184,7 +185,7 @@ session.removeAttribute("flashMessage");
                         <div class="saved-recipe-actions">
 
                             <a
-                                    href="${pageContext.request.contextPath}/recipe?id=<%= recipe.getId() %>"
+                                    href="${pageContext.request.contextPath}/recipe?id=<%= HtmlUtil.escapeHtml(recipe.getId()) %>"
                                     class="btn secondary"
                             >
                                 View recipe
@@ -204,13 +205,13 @@ session.removeAttribute("flashMessage");
                                 <input
                                         type="hidden"
                                         name="collectionId"
-                                        value="<%= collection.getId() %>"
+                                        value="<%= HtmlUtil.escapeHtml(collection.getId()) %>"
                                 >
 
                                 <input
                                         type="hidden"
                                         name="recipeId"
-                                        value="<%= recipe.getId() %>"
+                                        value="<%= HtmlUtil.escapeHtml(recipe.getId()) %>"
                                 >
 
                                 <button

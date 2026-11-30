@@ -5,6 +5,7 @@
 <%@ page import="com.recipehub.model.User" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.Set" %>
+<%@ page import="com.recipehub.util.HtmlUtil" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%
 Recipe recipe = (Recipe) request.getAttribute("recipe");
@@ -67,7 +68,7 @@ session.removeAttribute("flashMessage");
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= recipe.getTitle() %> - RecipeHub</title>
+    <title><%= HtmlUtil.escapeHtml(recipe.getTitle()) %> - RecipeHub</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
@@ -83,7 +84,7 @@ session.removeAttribute("flashMessage");
 
 <% if (flashMessage != null) { %>
     <div class="success-message">
-        <%= flashMessage %>
+        <%= HtmlUtil.escapeHtml(flashMessage) %>
     </div>
 <% } %>
 
@@ -91,48 +92,48 @@ session.removeAttribute("flashMessage");
 
     <img
             class="detail-image"
-            src="<%= recipe.getImageUrl() %>"
-            alt="<%= recipe.getTitle() %>"
+            src="<%= HtmlUtil.escapeHtml(HtmlUtil.safeImageUrl(recipe.getImageUrl(), request.getContextPath())) %>"
+            alt="<%= HtmlUtil.escapeHtml(recipe.getTitle()) %>"
     >
 
     <div class="detail-copy">
 
         <p class="eyebrow">
-            <%= recipe.getCuisine() %>
+            <%= HtmlUtil.escapeHtml(recipe.getCuisine()) %>
             ·
-            <%= recipe.getDifficulty().name().toLowerCase() %>
+            <%= HtmlUtil.escapeHtml(recipe.getDifficulty().name().toLowerCase()) %>
         </p>
 
-        <h1><%= recipe.getTitle() %></h1>
+        <h1><%= HtmlUtil.escapeHtml(recipe.getTitle()) %></h1>
 
         <p class="muted">
-            By <strong><%= recipe.getAuthorName() %></strong>
+            By <strong><%= HtmlUtil.escapeHtml(recipe.getAuthorName()) %></strong>
         </p>
 
         <p class="detail-desc">
-            <%= recipe.getDescription() %>
+            <%= HtmlUtil.escapeHtml(recipe.getDescription()) %>
         </p>
 
         <div class="quick-stats">
 
             <div>
                 <strong>
-                    <%= recipe.getPrepMinutes() %>
+                    <%= HtmlUtil.escapeHtml(recipe.getPrepMinutes()) %>
                     +
-                    <%= recipe.getCookMinutes() %>
+                    <%= HtmlUtil.escapeHtml(recipe.getCookMinutes()) %>
                     min
                 </strong>
                 <span>Total prep + cook</span>
             </div>
 
             <div>
-                <strong><%= recipe.getServings() %></strong>
+                <strong><%= HtmlUtil.escapeHtml(recipe.getServings()) %></strong>
                 <span>Servings</span>
             </div>
 
             <div>
                 <strong>
-                    ★ <%= String.format("%.1f", recipe.getAverageRating()) %>
+                    ★ <%= HtmlUtil.escapeHtml(String.format("%.1f", recipe.getAverageRating())) %>
                 </strong>
                 <span>Rating</span>
             </div>
@@ -191,8 +192,8 @@ session.removeAttribute("flashMessage");
                 <% for (Ingredient ingredient : ingredients) { %>
 
                     <li>
-                        <span><%= ingredient.getQuantity() %></span>
-                        <strong><%= ingredient.getItemName() %></strong>
+                        <span><%= HtmlUtil.escapeHtml(ingredient.getQuantity()) %></span>
+                        <strong><%= HtmlUtil.escapeHtml(ingredient.getItemName()) %></strong>
                     </li>
 
                 <% } %>
@@ -219,7 +220,7 @@ session.removeAttribute("flashMessage");
 
                 <% for (String instruction : instructions) { %>
 
-                    <li><%= instruction %></li>
+                    <li><%= HtmlUtil.escapeHtml(instruction) %></li>
 
                 <% } %>
 
@@ -245,7 +246,7 @@ session.removeAttribute("flashMessage");
         </div>
 
         <span class="muted">
-            <%= collections.size() %> collection<%= collections.size() == 1 ? "" : "s" %>
+            <%= HtmlUtil.escapeHtml(collections.size()) %> collection<%= HtmlUtil.escapeHtml(collections.size() == 1 ? "" : "s") %>
         </span>
 
     </div>
@@ -310,14 +311,14 @@ session.removeAttribute("flashMessage");
                     <div class="collection-card-copy">
 
                         <h3>
-                            <%= collection.getName() %>
+                            <%= HtmlUtil.escapeHtml(collection.getName()) %>
                         </h3>
 
                         <% if (collection.getDescription() != null
                                 && !collection.getDescription().isBlank()) { %>
 
                             <p class="muted">
-                                <%= collection.getDescription() %>
+                                <%= HtmlUtil.escapeHtml(collection.getDescription()) %>
                             </p>
 
                         <% } %>
@@ -338,13 +339,13 @@ session.removeAttribute("flashMessage");
                         <input
                                 type="hidden"
                                 name="collectionId"
-                                value="<%= collection.getId() %>"
+                                value="<%= HtmlUtil.escapeHtml(collection.getId()) %>"
                         >
 
                         <input
                                 type="hidden"
                                 name="recipeId"
-                                value="<%= recipe.getId() %>"
+                                value="<%= HtmlUtil.escapeHtml(recipe.getId()) %>"
                         >
 
                         <%
@@ -434,7 +435,7 @@ session.removeAttribute("flashMessage");
         </div>
 
         <strong>
-            ★ <%= String.format("%.1f", recipe.getAverageRating()) %>
+            ★ <%= HtmlUtil.escapeHtml(String.format("%.1f", recipe.getAverageRating())) %>
             / 5
         </strong>
     </div>
@@ -444,9 +445,9 @@ session.removeAttribute("flashMessage");
         <div class="review-form-card">
 
             <h3>
-                <%= userReview == null
+                <%= HtmlUtil.escapeHtml(userReview == null
                         ? "Share your experience"
-                        : "Update your review" %>
+                        : "Update your review") %>
             </h3>
 
             <form method="post"
@@ -456,7 +457,7 @@ session.removeAttribute("flashMessage");
                 <input
                         type="hidden"
                         name="recipeId"
-                        value="<%= recipe.getId() %>"
+                        value="<%= HtmlUtil.escapeHtml(recipe.getId()) %>"
                 >
 
                 <div class="rating-input">
@@ -464,9 +465,9 @@ session.removeAttribute("flashMessage");
                     <div class="input-label">
                         <span>How would you rate this recipe?</span>
                         <span class="rating-value" id="ratingValue">
-                            <%= userReview != null
+                            <%= HtmlUtil.escapeHtml(userReview != null
                                     ? userReview.getRating() + " / 5"
-                                    : "Select a rating" %>
+                                    : "Select a rating") %>
                         </span>
                     </div>
 
@@ -476,19 +477,19 @@ session.removeAttribute("flashMessage");
 
                             <input
                                     type="radio"
-                                    id="star<%= rating %>"
+                                    id="star<%= HtmlUtil.escapeHtml(rating) %>"
                                     name="rating"
-                                    value="<%= rating %>"
-                                    <%= userReview != null
+                                    value="<%= HtmlUtil.escapeHtml(rating) %>"
+                                    <%= HtmlUtil.escapeHtml(userReview != null
                                             && userReview.getRating() == rating
                                             ? "checked"
-                                            : "" %>
+                                            : "") %>
                                     required
                             >
 
                             <label
-                                    for="star<%= rating %>"
-                                    title="<%= rating %> star<%= rating == 1 ? "" : "s" %>"
+                                    for="star<%= HtmlUtil.escapeHtml(rating) %>"
+                                    title="<%= HtmlUtil.escapeHtml(rating) %> star<%= HtmlUtil.escapeHtml(rating == 1 ? "" : "s") %>"
                             >
                                 ★
                             </label>
@@ -512,10 +513,10 @@ session.removeAttribute("flashMessage");
                             rows="5"
                             maxlength="1000"
                             placeholder="Tell the community what you thought about this recipe..."
-                    ><%= userReview != null
+                    ><%= HtmlUtil.escapeHtml(userReview != null
                             && userReview.getReviewText() != null
                             ? userReview.getReviewText()
-                            : "" %></textarea>
+                            : "") %></textarea>
 
                 </div>
 
@@ -526,9 +527,9 @@ session.removeAttribute("flashMessage");
                     </p>
 
                     <button class="btn primary review-submit" type="submit">
-                        <%= userReview == null
+                        <%= HtmlUtil.escapeHtml(userReview == null
                                 ? "Submit Review"
-                                : "Update Review" %>
+                                : "Update Review") %>
                     </button>
 
                 </div>
@@ -562,13 +563,13 @@ session.removeAttribute("flashMessage");
                     <div class="review-header">
 
                         <div>
-                            <strong><%= review.getUserName() %></strong>
+                            <strong><%= HtmlUtil.escapeHtml(review.getUserName()) %></strong>
 
                             <div class="review-rating">
                                 <%
                                     for (int star = 1; star <= 5; star++) {
                                 %>
-                                    <%= star <= review.getRating() ? "★" : "☆" %>
+                                    <%= HtmlUtil.escapeHtml(star <= review.getRating() ? "★" : "☆") %>
                                 <%
                                     }
                                 %>
@@ -577,9 +578,9 @@ session.removeAttribute("flashMessage");
 
                         <% if (review.getCreatedAt() != null) { %>
                             <span class="muted">
-                                <%= review.getCreatedAt()
+                                <%= HtmlUtil.escapeHtml(review.getCreatedAt()
                                         .toLocalDate()
-                                        .toString() %>
+                                        .toString()) %>
                             </span>
                         <% } %>
 
@@ -589,7 +590,7 @@ session.removeAttribute("flashMessage");
                             && !review.getReviewText().isBlank()) { %>
 
                         <p class="review-text">
-                            <%= review.getReviewText() %>
+                            <%= HtmlUtil.escapeHtml(review.getReviewText()) %>
                         </p>
 
                     <% } %>

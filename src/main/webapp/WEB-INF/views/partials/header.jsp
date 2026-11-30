@@ -1,4 +1,5 @@
 <%@ page import="com.recipehub.model.User" %>
+<%@ page import="com.recipehub.util.HtmlUtil" %>
 <%@ page import="com.recipehub.model.UserRole" %>
 <%
     User loggedInUser = (User) session.getAttribute("loggedInUser");
@@ -10,7 +11,7 @@
         <input
                 type="search"
                 name="q"
-                value="<%= request.getParameter("q") == null ? "" : request.getParameter("q") %>"
+                value="<%= HtmlUtil.escapeHtml(request.getParameter("q") == null ? "" : request.getParameter("q")) %>"
                 placeholder="Search recipes, cuisines, ingredients..."
         >
     </form>
@@ -27,10 +28,10 @@
         <% } %>
     </nav>
     <div class="profile-mini">
-        <span class="avatar"><%= loggedInUser == null ? "?" : loggedInUser.getName().substring(0, 1).toUpperCase() %></span>
+        <span class="avatar"><%= HtmlUtil.escapeHtml(loggedInUser == null ? "?" : loggedInUser.getName().substring(0, 1).toUpperCase()) %></span>
         <div>
-            <strong><%= loggedInUser == null ? "Guest" : loggedInUser.getName() %></strong>
-            <small><%= loggedInUser == null ? "" : loggedInUser.getRole().name().toLowerCase() %></small>
+            <strong><%= HtmlUtil.escapeHtml(loggedInUser == null ? "Guest" : loggedInUser.getName()) %></strong>
+            <small><%= HtmlUtil.escapeHtml(loggedInUser == null ? "" : loggedInUser.getRole().name().toLowerCase()) %></small>
         </div>
         <a class="logout" href="${pageContext.request.contextPath}/logout">Log out</a>
     </div>

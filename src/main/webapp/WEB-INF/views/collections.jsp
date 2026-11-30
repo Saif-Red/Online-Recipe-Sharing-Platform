@@ -1,5 +1,6 @@
 <%@ page import="com.recipehub.model.Collection" %>
 <%@ page import="java.util.List" %>
+<%@ page import="com.recipehub.util.HtmlUtil" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 
 <%
@@ -54,7 +55,7 @@ session.removeAttribute("flashMessage");
     <% if (flashMessage != null) { %>
 
         <div class="success-message">
-            <%= flashMessage %>
+            <%= HtmlUtil.escapeHtml(flashMessage) %>
         </div>
 
     <% } %>
@@ -79,8 +80,8 @@ session.removeAttribute("flashMessage");
         </div>
 
         <span class="collection-count">
-            <%= collections.size() %>
-            collection<%= collections.size() == 1 ? "" : "s" %>
+            <%= HtmlUtil.escapeHtml(collections.size()) %>
+            collection<%= HtmlUtil.escapeHtml(collections.size() == 1 ? "" : "s") %>
         </span>
 
     </section>
@@ -123,10 +124,10 @@ session.removeAttribute("flashMessage");
 
                         <h2>
                             <a
-                                    href="${pageContext.request.contextPath}/collection-details?id=<%= collection.getId() %>"
+                                    href="${pageContext.request.contextPath}/collection-details?id=<%= HtmlUtil.escapeHtml(collection.getId()) %>"
                                     class="collection-title-link"
                             >
-                                <%= collection.getName() %>
+                                <%= HtmlUtil.escapeHtml(collection.getName()) %>
                             </a>
                         </h2>
 
@@ -134,7 +135,7 @@ session.removeAttribute("flashMessage");
                                 && !collection.getDescription().isBlank()) { %>
 
                             <p class="muted">
-                                <%= collection.getDescription() %>
+                                <%= HtmlUtil.escapeHtml(collection.getDescription()) %>
                             </p>
 
                         <% } else { %>
@@ -147,9 +148,9 @@ session.removeAttribute("flashMessage");
 
                         <span class="collection-meta">
                             Created
-                            <%= collection.getCreatedAt() != null
+                            <%= HtmlUtil.escapeHtml(collection.getCreatedAt() != null
                                     ? collection.getCreatedAt().toLocalDate()
-                                    : "" %>
+                                    : "") %>
                         </span>
 
                         <form
@@ -168,7 +169,7 @@ session.removeAttribute("flashMessage");
                             <input
                                     type="hidden"
                                     name="collectionId"
-                                    value="<%= collection.getId() %>"
+                                    value="<%= HtmlUtil.escapeHtml(collection.getId()) %>"
                             >
 
                             <button
