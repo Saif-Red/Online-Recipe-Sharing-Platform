@@ -1,277 +1,248 @@
-# Online Recipe Sharing Platform
+# RecipeHub — Online Recipe Sharing Platform
 
 A Java-based web application for sharing, discovering, reviewing, and organizing recipes.
 
-This project was developed as part of the **Java Programming project-based evaluation**. It demonstrates Object-Oriented Programming, Collections and Generics, JDBC database integration, Servlets, JSP, role-based access control, transaction handling, and responsive web UI design.
+**Repository:** [Saif-Red/Online-Recipe-Sharing-Platform](https://github.com/Saif-Red/Online-Recipe-Sharing-Platform)<br>
+**Project:** Java Programming project-based evaluation<br>
+**Current milestone:** Review 2 completed
+
+RecipeHub brings home cooks and recipe explorers together in one platform. Users can publish recipes, discover dishes, review recipes, and save favourites to personal collections. Administrators oversee the community through role-based moderation tools.
+
+---
+
+## Table of Contents
+
+- [Project Overview](#-project-overview)
+- [Problem Statement](#-problem-statement)
+- [Implemented Features](#-implemented-features)
+- [User Roles](#-user-roles)
+- [Technology Stack](#️-technology-stack)
+- [Application Architecture](#️-application-architecture)
+- [Project Structure](#-project-structure)
+- [Database Design](#️-database-design)
+- [Database Configuration](#-database-configuration)
+- [Database Setup](#️-database-setup)
+- [Demo Accounts](#-demo-accounts)
+- [Running the Project](#-running-the-project)
+- [Security Improvements](#-security-improvements)
+- [Error Handling](#-error-handling)
+- [Automated Testing](#-automated-testing)
+- [Java Concepts Demonstrated](#-java-concepts-demonstrated)
+- [Screenshots](#-screenshots)
+- [Review 1 Feedback and Review 2 Improvements](#-review-1-feedback-and-review-2-improvements)
+- [Known Testing Scope and Future Work](#-known-testing-scope-and-future-work)
+- [Team Contributions](#-team-contributions)
+- [Author](#-author)
+- [License](#-license)
 
 ---
 
 ## 📌 Project Overview
 
-The **Online Recipe Sharing Platform** provides a centralized platform where users can discover recipes, share their own recipes, rate and review recipes, and organize recipes into personal collections.
+The **Online Recipe Sharing Platform**, also known as **RecipeHub**, provides a centralized place where users can:
 
-The system supports three user roles:
+- Discover and search for recipes.
+- Share recipes with ingredients and step-by-step instructions.
+- Rate and review recipes.
+- Save recipes in personal collections.
+- Manage recipe submissions through contributor and administrator workflows.
 
-* **Admin** — manages users, moderates recipes, approves/rejects submissions, and monitors platform activity.
-* **Recipe Contributor** — creates and manages recipes, views recipe status and statistics, and contributes new content.
-* **Recipe Explorer** — browses and searches recipes, filters by cuisine, rates and reviews recipes, and saves recipes to collections.
-
-The application uses a layered architecture to separate presentation, request handling, business logic, database operations, and data models.
-
----
+The application uses a layered Java web architecture to separate presentation, request handling, business logic, database access, and data models.
 
 ## 🎯 Problem Statement
 
-Finding, organizing, and sharing recipes can become difficult when information is scattered across different sources.
-
-The Online Recipe Sharing Platform addresses this problem by providing:
-
-* Recipe discovery through search and cuisine filters
-* Structured recipe information
-* Recipe submission and moderation
-* Ratings and reviews
-* Personal recipe collections
-* Role-based functionality
-* Database-backed persistent storage
-
----
+Finding, organizing, and sharing recipes can become difficult when information is scattered across different sources. RecipeHub addresses this by combining recipe discovery, structured recipe information, community feedback, personal collections, and role-based recipe moderation in one database-backed web application.
 
 ## ✨ Implemented Features
 
-### Authentication & Authorization
+### Authentication and authorization
 
-* Login using email and password
-* Session-based authentication
-* Role-based access control
-* Separate dashboards for Admin, Contributor, and Explorer
-* Protected role-specific URLs
-* Logout functionality
-* Invalid-login error handling
+- Login using email and password.
+- Session-based authentication and logout.
+- Role-based access control for Admin, Contributor, and Explorer.
+- Separate role-specific dashboards and protected application routes.
+- Invalid-login handling with a generic error message.
 
-### Recipe Discovery
+### Recipe feed and discovery
 
-* Browse approved recipes
-* Search recipes using the global search bar
-* Filter recipes by cuisine
-* Combine search and cuisine filtering
-* Responsive recipe cards
-* Recipe detail pages
+- Browse approved recipes in the community feed.
+- Search recipes using the global search feature.
+- Filter recipes by cuisine.
+- Combine search and cuisine filtering.
+- Filter by recipe difficulty: Any, Easy, Medium, or Hard.
+- Filter by maximum combined preparation and cooking time: 15, 30, 45, 60, 90, 120, or 240 minutes.
+- Sort recipes by Newest, Top Rated, Quickest, or Most Viewed.
+- Responsive recipe cards and recipe detail pages.
 
-### Recipe Details
+### Recipe details
 
-Each recipe can contain:
+A recipe can include:
 
-* Recipe title
-* Description
-* Preparation time
-* Cooking time
-* Servings
-* Difficulty
-* Cuisine
-* Author
-* Ingredients
-* Step-by-step instructions
-* Average rating
-* View count
-* User reviews
+- Title and description.
+- Preparation time and cooking time.
+- Servings, difficulty, and cuisine.
+- Contributor/author information.
+- Ingredients and quantities.
+- Step-by-step preparation instructions.
+- Average rating, view count, and user reviews.
 
-### Reviews & Ratings
+### Reviews and ratings
 
-* Submit ratings from 1–5 stars
-* Add written reviews
-* Update an existing review
-* Display average recipe ratings
-* Display individual reviews
+- Submit ratings from 1–5 stars.
+- Add written reviews.
+- Update an existing review.
+- View average ratings and individual reviews.
 
-### Personal Collections
+### Personal collections
 
-* Create collections
-* View personal collections
-* Open collection details
-* Save recipes to collections
-* Remove recipes from collections
-* Display saved state for recipes
+- Create and view personal collections.
+- Open collection details.
+- Save recipes to collections.
+- Remove recipes from collections.
+- Display saved state for recipes.
 
-### Contributor Features
+### Contributor features
 
-* Contributor dashboard
-* View personal recipes
-* View recipe approval status
-* View recipe ratings and views
-* Create recipes with multiple ingredients
-* Add multiple preparation instructions
-* Submit recipes for admin approval
-* Transaction-based recipe creation
+- Contributor dashboard.
+- View submitted recipes and their approval status.
+- View recipe ratings and view statistics.
+- Create recipes with multiple ingredients and preparation instructions.
+- Submit recipes for administrator moderation.
+- Create a recipe and its related ingredient/instruction records using a database transaction.
 
-### Admin Features
+### Administrator features
 
-* Admin dashboard
-* View total users
-* View recipes awaiting moderation
-* View published recipe count
-* View review count
-* Review submitted recipes
-* Approve recipes
-* Reject recipes
-* View users
+- Administrator dashboard and platform summary.
+- View users and recipe moderation queue.
+- Review submitted recipes.
+- Approve or reject recipes.
+- Monitor published recipe and review counts.
 
-### Responsive UI
+### Responsive user interface
 
-The interface is designed to work across:
-
-* Desktop screens
-* Tablet-sized screens
-* Mobile screens
-
-The mobile layout includes responsive navigation, horizontally scrollable filters, and adapted recipe/dashboard layouts.
+The interface adapts to desktop, tablet, and mobile screens. The mobile layout includes responsive navigation, horizontally scrollable filters, and adapted recipe and dashboard layouts.
 
 ---
 
 ## 👥 User Roles
 
-| Role                   | Main Capabilities                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| **Admin**              | Manage users, moderate recipes, approve/reject submissions, monitor platform activity |
-| **Recipe Contributor** | Create recipes, view recipe status, view recipe statistics                            |
-| **Recipe Explorer**    | Browse/search recipes, filter recipes, rate/review, manage collections                |
+| Role | Main capabilities |
+|---|---|
+| **ADMIN** | View users, moderate recipes, approve/reject submissions, and monitor platform activity. |
+| **CONTRIBUTOR** | Create and submit recipes, view submission status, and review recipe statistics. |
+| **EXPLORER** | Browse and search recipes, apply filters, submit ratings/reviews, and manage personal collections. |
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Technology              | Purpose                             |
-| ----------------------- | ----------------------------------- |
-| **Java**                | Core application logic and OOP      |
-| **Jakarta Servlets**    | HTTP request handling               |
-| **JSP**                 | Dynamic web pages                   |
-| **JDBC**                | Database connectivity               |
-| **MySQL**               | Persistent relational database      |
-| **Apache Tomcat 10.1+** | Web application server              |
-| **Maven**               | Dependency and build management     |
-| **HTML5**               | Page structure                      |
-| **CSS3**                | Responsive UI and styling           |
-| **JavaScript**          | Client-side interactions            |
-| **IntelliJ IDEA**       | Development environment             |
-| **Git / GitHub**        | Version control and project hosting |
+| Technology | Purpose |
+|---|---|
+| **Java (17-compatible source)** | Core application logic and object-oriented design. |
+| **Jakarta Servlets** | HTTP request and response handling. |
+| **JSP** | Server-rendered dynamic web pages. |
+| **JDBC** | Java-to-MySQL database connectivity. |
+| **MySQL** | Persistent relational database. |
+| **Apache Tomcat 10.1+** | Servlet/JSP web application server. |
+| **Maven** | Dependency management, testing, and WAR packaging. |
+| **HTML5 / CSS3 / JavaScript** | Page structure, responsive styling, and client-side interactions. |
+| **JUnit 5 / Mockito** | Automated tests and service-layer test doubles. |
+| **Git / GitHub** | Version control and source-code hosting. |
 
----
+IntelliJ IDEA was used as the development environment.
 
 ## 🏗️ Application Architecture
 
-The project follows a layered architecture:
+RecipeHub follows a layered architecture:
 
 ```text
-                    ┌──────────────────────┐
-                    │       Browser        │
-                    │  HTML / CSS / JS     │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │      JSP Views       │
-                    │    Presentation      │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │      Servlets        │
-                    │ Request / Response   │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │       Services       │
-                    │   Business Logic     │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │         DAO          │
-                    │    JDBC Operations   │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │        MySQL         │
-                    │      recipehub       │
-                    └──────────────────────┘
+                     Browser
+                        |
+                        v
+                    JSP Views
+                  (Presentation)
+                        |
+                        v
+                     Servlets
+                (Request/Response)
+                        |
+                        v
+                     Services
+                 (Business Logic)
+                        |
+                        v
+                       DAO
+                  (Database Access)
+                        |
+                        v
+                       JDBC
+                        |
+                        v
+                      MySQL
+                    (recipehub)
 ```
 
-### Architecture Responsibilities
+### Layer responsibilities
 
-**Controller**
+- **Controller / Servlets:** Handle HTTP requests, validate request parameters, invoke services, and select the response view.
+- **Service:** Holds business rules, application validation, and transaction coordination across data operations.
+- **DAO:** Contains SQL queries and JDBC-based database operations.
+- **Model:** Represents application data using Java classes and enums.
+- **Filter:** Applies authentication and authorization checks to protected routes and participates in application-wide request/error handling.
+- **View:** JSP pages render the user interface.
 
-Handles HTTP requests, validates request parameters, invokes services, and selects the appropriate view.
-
-**Service**
-
-Contains business rules, validation, transaction coordination, and interaction between multiple DAOs.
-
-**DAO**
-
-Contains JDBC-based database operations and SQL queries.
-
-**Model**
-
-Represents application data using Java classes and enums.
-
-**Filter**
-
-Handles authentication and authorization for protected application areas.
-
-**View**
-
-JSP pages provide the web interface presented to users.
-
----
+This separation keeps presentation logic, business rules, and database operations from being placed in one class or page.
 
 ## 📂 Project Structure
 
+The main project directories are organized as follows:
+
 ```text
 Online-Recipe-Sharing-Platform/
-│
-├── database/
-│   ├── schema.sql
-│   └── seed.sql
-│
-├── docs/
-│   ├── FEATURE_MAP.md
-│   ├── GITHUB_SETUP.md
-│   ├── REVIEW1_CHECKLIST.md
-│   └── VIVA_NOTES.md
-│
-├── mockups/
-│   ├── admin.html
-│   ├── feed.html
-│   └── login.html
-│
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/recipehub/
-│       │       ├── controller/
-│       │       ├── dao/
-│       │       ├── exception/
-│       │       ├── filter/
-│       │       ├── model/
-│       │       ├── service/
-│       │       └── util/
-│       │
-│       └── webapp/
-│           ├── WEB-INF/
-│           │   └── views/
-│           ├── css/
-│           ├── js/
-│           └── images/
-│
-├── pom.xml
-├── README.md
-└── .gitignore
+|
++-- database/
+|   +-- migrations/
+|   |   +-- 001_expand_password_hash.sql
+|   +-- schema.sql
+|   +-- seed.sql
+|
++-- mockups/
+|   +-- admin.html
+|   +-- feed.html
+|   +-- login.html
+|
++-- src/
+|   +-- main/
+|   |   +-- java/com/recipehub/
+|   |   |   +-- controller/
+|   |   |   +-- dao/
+|   |   |   +-- exception/
+|   |   |   +-- filter/
+|   |   |   +-- model/
+|   |   |   +-- service/
+|   |   |   +-- util/
+|   |   +-- webapp/
+|   |       +-- WEB-INF/views/
+|   |       +-- css/
+|   |       +-- js/
+|   |       +-- images/
+|   |
+|   +-- test/java/com/recipehub/
+|       +-- model/
+|       +-- service/
+|       +-- util/
+|
++-- assets/screenshots/
++-- pom.xml
++-- README.md
++-- .gitignore
 ```
+
+`target/` is generated by Maven and is not part of the source tree. The local `DBConfig.java` file is also excluded from version control; the tracked `DBConfig.example.txt` file is the configuration template.
 
 ---
 
-## 🗄️ Database
+## 🗄️ Database Design
 
 The application uses a MySQL database named:
 
@@ -279,139 +250,125 @@ The application uses a MySQL database named:
 recipehub
 ```
 
-### Main Tables
+### Main tables
+
+The database includes tables for:
+
+- `users`
+- `recipes`
+- `ingredients`
+- `instructions`
+- `reviews`
+- `collections`
+- `collection_items`
+- `browsing_history`
+- `messages`
+- `system_settings`
+
+### Main relationships
 
 ```text
 users
-recipes
-ingredients
-instructions
-reviews
-collections
-collection_items
-browsing_history
-messages
-system_settings
-```
-
-### Important Relationships
-
-```text
-users
-  │
-  ├───────────────┐
-  │               │
-  ▼               ▼
-recipes         reviews
-  │
-  ├── ingredients
-  │
-  └── instructions
-
-users
-  │
-  ▼
-collections
-  │
-  ▼
-collection_items
-  │
-  ▼
-recipes
+  |\
+  | +--------------------> reviews
+  |
+  +----------------------> recipes
+  |                         |\
+  |                         | +----> ingredients
+  |                         +------> instructions
+  |
+  +----------------------> collections
+                            |
+                            v
+                      collection_items
+                            |
+                            v
+                          recipes
 ```
 
 Foreign keys and cascading relationships are used where appropriate to maintain referential integrity.
+
+### Transaction handling
+
+Recipe creation writes the recipe and its related ingredients and instructions as one transaction. If a related database operation fails, the transaction is rolled back so that incomplete recipe data is not committed.
 
 ---
 
 ## 🔐 Database Configuration
 
-Database credentials are intentionally **not stored in the Git repository**.
+Database credentials are **not stored in the Git repository**.
 
-The application uses a local configuration file:
+The local configuration file is:
 
 ```text
 src/main/java/com/recipehub/util/DBConfig.java
 ```
 
-This file is excluded through `.gitignore`.
-
-A safe configuration reference is provided as:
+This file is excluded through `.gitignore`. A safe template is tracked in the repository:
 
 ```text
 src/main/java/com/recipehub/util/DBConfig.example.txt
 ```
 
-### Local Configuration
+### Create your local configuration
 
-Create or update `DBConfig.java` with your own local MySQL credentials:
+From the project root in PowerShell, copy the example file to the Java configuration filename:
 
-```java
-package com.recipehub.util;
-
-public final class DBConfig {
-
-    public static final String USER = "root";
-    public static final String PASSWORD = "YOUR_MYSQL_PASSWORD";
-
-    private DBConfig() {
-    }
-}
+```powershell
+Copy-Item `
+  .\src\main\java\com\recipehub\util\DBConfig.example.txt `
+  .\src\main\java\com\recipehub\util\DBConfig.java
 ```
 
-Do **not** commit your actual database password.
+Open the newly created `DBConfig.java` and enter your own local MySQL username and password in the corresponding fields. Keep the package declaration and class name as provided by the template.
+
+> **Security note:** Do not commit `DBConfig.java`, share its contents publicly, or place real database credentials in screenshots or documentation. Commit only `DBConfig.example.txt`.
 
 ---
 
 ## ⚙️ Database Setup
 
-### 1. Install MySQL
+### 1. Install and start MySQL
 
-Install MySQL Server and MySQL Workbench.
+Install MySQL Server (MySQL 8 or later recommended) and, optionally, MySQL Workbench. Start the MySQL service.
 
-### 2. Create the database
+### 2. Create the database and tables
 
-Open MySQL Workbench and execute:
+Open MySQL Workbench, open `database/schema.sql`, and execute the script. It creates the `recipehub` database and its tables.
 
-```text
-database/schema.sql
-```
+### 3. Insert the sample data
 
-This creates the `recipehub` database and its tables.
+Execute `database/seed.sql` once on the fresh database. It inserts the demo users, sample recipes, ingredients, instructions, reviews, collections, and related data.
 
-### 3. Insert demo data
+> Do not repeatedly execute the seed script on an already populated database: it is intended to initialize sample data and may create duplicate or conflicting rows.
 
-Execute:
+### 4. Configure the JDBC credentials
 
-```text
-database/seed.sql
-```
+Create `DBConfig.java` from `DBConfig.example.txt` as described in [Database Configuration](#-database-configuration), then enter your local MySQL credentials.
 
-This inserts the demo users, recipes, reviews, collections, and related sample data.
+### Existing Review 1 database
 
-### 4. Configure local credentials
-
-Update your local:
+If you are upgrading an existing database created before the Review 2 password-hash change, first back up the database and then execute the migration below **once**:
 
 ```text
-src/main/java/com/recipehub/util/DBConfig.java
+database/migrations/001_expand_password_hash.sql
 ```
 
-with your MySQL username and password.
+The migration expands `users.password_hash` to support the newer password-hash format. A fresh database created from the current `database/schema.sql` already has the updated column definition, so this migration is for an existing database and should not be run again unnecessarily.
 
 ---
 
 ## 🔑 Demo Accounts
 
-The seed database provides the following accounts:
+The seed database provides these application-level demo accounts:
 
-| Role        | Email                   | Password      |
-| ----------- | ----------------------- | ------------- |
-| Admin       | `red@recipehub.local` | `admin123`    |
-| Contributor | `blue@recipehub.local` | `cook123`     |
-| Explorer    | `green@recipehub.local` | `explorer123` |
+| Role | Email | Password |
+|---|---|---|
+| Admin | `red@recipehub.local` | `admin123` |
+| Contributor | `blue@recipehub.local` | `cook123` |
+| Explorer | `green@recipehub.local` | `explorer123` |
 
-These credentials are **demo application accounts**, not database credentials.
+These are **demo application credentials**, not MySQL credentials. Use them only with a local/demo instance of RecipeHub. Do not reuse these passwords for personal accounts.
 
 ---
 
@@ -419,13 +376,11 @@ These credentials are **demo application accounts**, not database credentials.
 
 ### Requirements
 
-Install:
-
-* JDK 17 or later
-* Maven 3.9+
-* MySQL 8+
-* Apache Tomcat 10.1+
-* IntelliJ IDEA or another Java IDE
+- JDK 17 or later.
+- Maven 3.9 or later.
+- MySQL 8 or later.
+- Apache Tomcat 10.1 or later.
+- IntelliJ IDEA or another Java IDE (optional, but useful).
 
 ### 1. Clone the repository
 
@@ -434,52 +389,35 @@ git clone https://github.com/Saif-Red/Online-Recipe-Sharing-Platform.git
 cd Online-Recipe-Sharing-Platform
 ```
 
-### 2. Configure MySQL
+### 2. Initialize and configure the database
 
-Run:
+Follow the [Database Setup](#️-database-setup) steps to execute `schema.sql`, seed the database, and create your local `DBConfig.java`.
 
-```text
-database/schema.sql
-database/seed.sql
+### 3. Build and run the automated tests
+
+From the project root, run:
+
+```bash
+mvn clean verify
 ```
 
-Then configure your local `DBConfig.java`.
-
-### 3. Build the project
-
-Run:
+This compiles the project, executes the automated test suite, and packages the web application as a WAR file. To package without running the verification lifecycle, use:
 
 ```bash
 mvn clean package
 ```
 
-The generated WAR file will be:
+The generated WAR file is:
 
 ```text
 target/recipehub.war
 ```
 
-### 4. Deploy to Tomcat
+### 4. Deploy to Apache Tomcat
 
-Copy:
+Copy `target/recipehub.war` into Tomcat's `webapps/` directory. Start or restart Tomcat and allow it to deploy the WAR. The WAR filename determines the application context path.
 
-```text
-target/recipehub.war
-```
-
-into the Tomcat:
-
-```text
-webapps/
-```
-
-directory.
-
-### 5. Start Tomcat
-
-Start the Tomcat server.
-
-### 6. Open the application
+### 5. Open RecipeHub
 
 Visit:
 
@@ -487,52 +425,97 @@ Visit:
 http://localhost:8080/recipehub/
 ```
 
+If the application does not start, check the Tomcat logs and verify that MySQL is running and the local `DBConfig.java` values are correct.
+
 ---
 
-## 🧪 Database Connectivity Test
+## 🔒 Security Improvements
 
-A small utility class is included to verify JDBC connectivity before deployment:
+Review 2 strengthened the application's authentication and web-output handling.
 
-```text
-src/main/java/com/recipehub/util/ConnectionTest.java
+### Password storage and authentication
+
+- Passwords are stored using **PBKDF2-HMAC-SHA-256**.
+- Password derivation uses 600,000 iterations, a unique random salt per password, and a 256-bit derived key.
+- The application supports the previous SHA-256 demo hashes and upgrades a legacy hash to the PBKDF2 format after a successful login.
+- The `users.password_hash` column is `VARCHAR(255)` to accommodate the encoded password-hash representation.
+- The login flow rotates the session ID after successful authentication.
+- Session cookies are configured as `HttpOnly`, and session tracking uses cookies rather than URL rewriting.
+- Invalid login attempts receive a generic message rather than details that disclose which credential was incorrect.
+
+### Output encoding and URL validation
+
+- `HtmlUtil` provides HTML escaping for dynamic values rendered in JSP views.
+- Image URLs are validated before being used as image sources, helping reject unsafe URL schemes.
+- Prepared statements are used for database queries to reduce SQL-injection risk.
+- Role-based authorization protects role-specific application areas and operations.
+
+These measures improve the security posture of the academic application. They do not, by themselves, constitute a complete production security review.
+
+## ⚠️ Error Handling
+
+Review 2 introduced a more consistent error-handling path:
+
+- `BaseServlet` centralizes common servlet error handling.
+- `GlobalErrorFilter` provides application-wide error handling support.
+- `error.jsp` displays a safe user-facing error page.
+- Technical details are logged for diagnosis while internal exception details are not intentionally exposed to end users.
+
+---
+
+## 🧪 Automated Testing
+
+The project includes **33 automated tests** using JUnit 5 and Mockito.
+
+| Test class | Tests |
+|---|---:|
+| `RecipeSortOptionTest` | 5 |
+| `AuthServiceTest` | 7 |
+| `CollectionServiceTest` | 7 |
+| `ReviewServiceTest` | 5 |
+| `HtmlUtilTest` | 4 |
+| `PasswordUtilTest` | 5 |
+| **Total** | **33** |
+
+### Latest verification result
+
+The following command completed successfully:
+
+```bash
+mvn clean verify
 ```
 
-Successful execution should produce output similar to:
+| Result | Count |
+|---|---:|
+| Tests executed | 33 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Maven result | **BUILD SUCCESS** |
 
-```text
-JDBC connection successful: MySQL
-```
+The current automated suite covers model, utility, and service-layer behavior. It does not include dedicated servlet/controller tests or live MySQL repository/integration tests. Those remain possible areas for additional test coverage.
 
 ---
 
 ## 📊 Java Concepts Demonstrated
 
-This project demonstrates several concepts relevant to the Java Programming evaluation.
+### Object-oriented programming
 
-### Object-Oriented Programming
+- Classes and objects.
+- Encapsulation and constructors.
+- Interfaces and inheritance through the application architecture.
+- Enums and method overriding.
+- Separation of responsibilities across application layers.
 
-* Classes and objects
-* Encapsulation
-* Interfaces
-* Inheritance through servlet architecture
-* Enums
-* Constructors
-* Method overriding
-* Separation of responsibilities
+### Collections and generics
 
-### Collections & Generics
+- `List<T>`, `Set<T>`, and `HashSet<T>`.
+- Generic types and collection processing.
+- Collections used for recipe ingredients, instructions, reviews, and user collections.
 
-Examples include:
+### Exception handling
 
-* `List<T>`
-* `Set<T>`
-* `HashSet<T>`
-* Generic DAO interfaces
-* Collections used for recipe ingredients, instructions, reviews, and user collections
-
-### Exception Handling
-
-The application uses custom exceptions including:
+The application uses custom exceptions, including:
 
 ```text
 DataAccessException
@@ -541,121 +524,88 @@ ValidationException
 
 Database and validation failures are handled separately from normal application flow.
 
-### JDBC
+### JDBC and relational data
 
-The application demonstrates:
-
-* JDBC connection management
-* `PreparedStatement`
-* `ResultSet`
-* SQL queries
-* CRUD operations
-* Transactions
-* Commit and rollback
-* Foreign-key based relational operations
-
-### Transactions
-
-Recipe creation with ingredients and instructions uses a database transaction so that related records are inserted consistently.
-
-If an operation fails, the transaction is rolled back.
+- JDBC connection management.
+- `PreparedStatement` and `ResultSet`.
+- SQL queries and CRUD operations.
+- Foreign-key relationships.
+- Transactions, commit, and rollback.
 
 ---
 
-## 🔒 Security & Access Control
+## 📸 Screenshots
 
-The project includes:
+The application includes interfaces for login, recipe discovery, recipe details, ratings and reviews, collections, contributor dashboards, recipe creation, and administration/moderation.
 
-* Session-based authentication
-* Role-based authorization
-* Protected servlet paths
-* Prepared statements for database queries
-* Local-only database credentials
-* `.gitignore` protection for credential files
-* Input validation for recipe creation and other operations
+The following images are stored in `assets/screenshots/`:
 
-The project is intended as an academic/demo application rather than a production-grade authentication system.
+![RecipeHub screenshot 1](assets/screenshots/1.png)
 
----
+![RecipeHub screenshot 2](assets/screenshots/2.png)
 
-## 📸 Screenshots & UI
+![RecipeHub screenshot 3](assets/screenshots/3.png)
 
-The application includes responsive interfaces for:
-
-* Login
-* Recipe feed
-* Search and cuisine filters
-* Recipe details
-* Ratings and reviews
-* Collections
-* Contributor dashboard
-* Recipe creation
-* Admin dashboard
-* Recipe moderation
-
-Here's some screenshots of the website.
-![1](assets/screenshots/1.png)![2](assets/screenshots/2.png)
-![3](assets/screenshots/3.png)![4](assets/screenshots/4.png)
+![RecipeHub screenshot 4](assets/screenshots/4.png)
 
 ---
 
-## 🔮 Future Enhancements
+## 📝 Review 1 Feedback and Review 2 Improvements
 
-Potential future improvements include:
+The Review 1 feedback highlighted output escaping, authentication security, error handling, and automated testing. The following work was completed in response:
 
-* User profile editing
-* Complete contributor recipe editing
-* Browsing history interface
-* Messaging between users
-* Advanced recipe filtering
-* Recipe image upload
-* Improved analytics
-* Pagination
-* Password hashing and stronger authentication
-* Email verification
-* Production deployment
-* REST API integration
-* Additional administrative settings
+| Review 1 feedback | Review 2 improvement |
+|---|---|
+| Improve output escaping | Added `HtmlUtil` HTML escaping and image URL validation; updated dynamic JSP output. |
+| Strengthen authentication security | Added salted PBKDF2 password hashing, legacy-hash upgrade, session ID rotation, and safer cookie/session settings. |
+| Improve error handling | Added common servlet error handling, a global error filter, logging, and a safe error page. |
+| Add automated tests | Added JUnit 5 and Mockito tests; the suite reports 33 passing tests. |
+
+Review 2 also added Advanced Recipe Discovery with difficulty and time filters and four sorting options.
 
 ---
 
-## 📈 Project Status
+## 🔮 Known Testing Scope and Future Work
 
-**Review 1 implementation: Completed**
+The implementation and automated tests were verified as described above. Potential future improvements include:
 
-Current implementation includes:
+- Dedicated servlet/controller tests.
+- Repository tests against a disposable MySQL test database.
+- End-to-end tests against a deployed Tomcat instance.
+- Deployment to a publicly accessible hosting environment.
+- User profile editing and additional account settings.
+- Recipe image upload and more complete recipe-editing workflows.
+- Pagination and additional analytics.
+- Email verification and notification features.
+- Further accessibility and usability improvements.
+- REST API integration, if required by a future client or application.
 
-* Project architecture
-* MySQL database
-* JDBC integration
-* Authentication
-* Role-based authorization
-* Recipe discovery
-* Search and filtering
-* Recipe details
-* Ingredients and instructions
-* Ratings and reviews
-* Personal collections
-* Contributor recipe creation
-* Admin moderation
-* Responsive UI
-* GitHub repository
-* Review 1 documentation
+These are **proposed enhancements**, not claims about currently implemented features.
 
-Further features can be added during subsequent development phases without replacing the core architecture.
+---
+
+## 👥 Team Contributions
+
+List the three official team members and describe only contributions that each person actually completed. Update the placeholders before submitting the repository for evaluation.
+
+| Team member | Contribution |
+|---|---|
+| **Mohd Saif Ansari** | Project implementation and integration, including the Java web application, security improvements, automated tests, and Review 2 changes. |
+| **Divyansh Anand** | Testing and bug finding in the application. |
+| **Prince Kumar** | Testing and improving UI. |
 
 ---
 
 ## 👨‍💻 Author
 
-**Mohd Saif Ansari**
+**Mohd Saif Ansari**<br>
+B.Tech CSE (AI-ML)<br>
+Galgotias University
 
-B.Tech CSE (AI-ML)
-
-This project was developed as part of the Java Programming course project evaluation.
+This project was developed as part of the Java Programming course project-based evaluation.
 
 ---
 
-## 📜 License
+## 📜 License and Academic Use
 
-This project is intended for educational and academic purposes.
+This project was developed for educational and academic purposes. No separate open-source license is currently specified in the repository. Contact the project author before reusing the project beyond its intended academic context.
