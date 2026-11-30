@@ -65,6 +65,17 @@ public class UserDAO implements CrudDAO<User> {
         }
     }
 
+    /** Updates the stored password hash after successful verification or a password change. */
+    public boolean updatePasswordHash(int userId, String passwordHash) throws SQLException {
+        String sql = "UPDATE users SET password_hash = ? WHERE id = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, passwordHash);
+            ps.setInt(2, userId);
+            return ps.executeUpdate() == 1;
+        }
+    }
+
     @Override
     public boolean update(User user) throws SQLException {
         String sql = "UPDATE users SET name=?, email=?, role=?, bio=?, active=? WHERE id=?";

@@ -1,3 +1,4 @@
+<%@ page import="com.recipehub.util.HtmlUtil" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -48,28 +49,28 @@
 
                         <div>
                             <strong>
-                                <%= recipe.getTitle() %>
+                                <%= HtmlUtil.escapeHtml(recipe.getTitle()) %>
                             </strong>
 
                             <span class="recipe-meta">
 
-                                <span class="status <%= recipe.getStatus().name().toLowerCase() %>">
-                                    <%= recipe.getStatus().name() %>
+                                <span class="status <%= HtmlUtil.escapeHtml(recipe.getStatus().name().toLowerCase()) %>">
+                                    <%= HtmlUtil.escapeHtml(recipe.getStatus().name()) %>
                                 </span>
 
                                 <span>
-                                    <%= String.format("%.1f", recipe.getAverageRating()) %>★
+                                    <%= HtmlUtil.escapeHtml(String.format("%.1f", recipe.getAverageRating())) %>★
                                 </span>
 
                                 <span>
-                                    <%= recipe.getViews() %> views
+                                    <%= HtmlUtil.escapeHtml(recipe.getViews()) %> views
                                 </span>
 
                             </span>
 
                             <a
                                     class="text-btn"
-                                    href="${pageContext.request.contextPath}/recipe?id=<%= recipe.getId() %>"
+                                    href="${pageContext.request.contextPath}/recipe?id=<%= HtmlUtil.escapeHtml(recipe.getId()) %>"
                             >
                                 View
                             </a>
@@ -125,22 +126,22 @@
 
             <div class="insight-row">
                 <span>Total recipes</span>
-                <strong><%= totalRecipes %></strong>
+                <strong><%= HtmlUtil.escapeHtml(totalRecipes) %></strong>
             </div>
 
             <div class="insight-row">
                 <span>Published recipes</span>
-                <strong><%= approvedRecipes %></strong>
+                <strong><%= HtmlUtil.escapeHtml(approvedRecipes) %></strong>
             </div>
 
             <div class="insight-row">
                 <span>Awaiting approval</span>
-                <strong><%= pendingRecipes %></strong>
+                <strong><%= HtmlUtil.escapeHtml(pendingRecipes) %></strong>
             </div>
 
             <div class="insight-row">
                 <span>Total views</span>
-                <strong><%= totalViews %></strong>
+                <strong><%= HtmlUtil.escapeHtml(totalViews) %></strong>
             </div>
 
         </div>

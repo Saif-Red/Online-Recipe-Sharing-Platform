@@ -78,17 +78,13 @@ public class AdminDashboardServlet extends BaseServlet {
             ).forward(request, response);
 
         } catch (Exception e) {
-
-            e.printStackTrace();
-
-            request.setAttribute(
-                    "error",
-                    "Dashboard data could not be loaded."
+            showServerError(
+                    request,
+                    response,
+                    "Could not load the admin dashboard.",
+                    e,
+                    "The admin dashboard is temporarily unavailable. Please try again."
             );
-
-            request.getRequestDispatcher(
-                    "/WEB-INF/views/admin-dashboard.jsp"
-            ).forward(request, response);
         }
     }
 }

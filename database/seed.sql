@@ -1,9 +1,9 @@
 USE recipehub;
 
 INSERT INTO users (name, email, password_hash, role, bio) VALUES
-('Aarav Sharma', 'admin@recipehub.local', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'ADMIN', 'Platform administrator'),
-('Meera Kapoor', 'meera@recipehub.local', 'ca51f29a25456be733c3e7c48861c5e5693fc9d45d51dd5167483adb572a0b7b', 'CONTRIBUTOR', 'Home cook who loves sharing quick recipes'),
-('Rohan Verma', 'rohan@recipehub.local', '218ee7b7ec84b477ee83f45cc7867a15b5aa0f232bddeefa499c2e75b42ac34a', 'EXPLORER', 'Always looking for new dinner ideas');
+('Red', 'red@recipehub.local', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'ADMIN', 'Platform administrator'),
+('Blue', 'blue@recipehub.local', 'ca51f29a25456be733c3e7c48861c5e5693fc9d45d51dd5167483adb572a0b7b', 'CONTRIBUTOR', 'Home cook who loves sharing quick recipes'),
+('Green', 'green@recipehub.local', '218ee7b7ec84b477ee83f45cc7867a15b5aa0f232bddeefa499c2e75b42ac34a', 'EXPLORER', 'Always looking for new dinner ideas');
 
 INSERT INTO recipes (author_id, title, description, prep_minutes, cook_minutes, servings, difficulty, cuisine, image_url, status, views) VALUES
 (2, 'Creamy Garlic Pasta', 'A simple weeknight pasta with garlic, herbs and a smooth cream sauce.', 10, 20, 2, 'EASY', 'Italian', '/recipehub/images/pasta.svg', 'APPROVED', 128),

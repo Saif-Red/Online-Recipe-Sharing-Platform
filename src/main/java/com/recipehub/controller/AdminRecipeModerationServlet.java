@@ -67,13 +67,14 @@ public class AdminRecipeModerationServlet extends BaseServlet {
 
             setFlash(request, message);
 
-        } catch (ValidationException | DataAccessException e) {
+        } catch (ValidationException e) {
+            setFlash(request, e.getMessage());
 
-            e.printStackTrace();
-
+        } catch (DataAccessException e) {
+            logServerError("Could not update recipe moderation status.", e);
             setFlash(
                     request,
-                    e.getMessage()
+                    "The recipe status could not be updated. Please try again."
             );
         }
 

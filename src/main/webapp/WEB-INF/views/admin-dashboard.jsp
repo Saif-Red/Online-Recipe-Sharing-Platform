@@ -1,6 +1,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="com.recipehub.model.User" %>
 <%@ page import="com.recipehub.model.Recipe" %>
+<%@ page import="com.recipehub.util.HtmlUtil" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%
     List<User> users = (List<User>) request.getAttribute("users");
@@ -26,7 +27,7 @@
         <div class="stat-card">
             <span>Total users</span>
             <strong>
-                <%= users == null ? 0 : users.size() %>
+                <%= HtmlUtil.escapeHtml(users == null ? 0 : users.size()) %>
             </strong>
             <small>Across all roles</small>
         </div>
@@ -34,9 +35,9 @@
         <div class="stat-card">
             <span>Recipes in queue</span>
             <strong>
-                <%= request.getAttribute("pendingCount") == null
+                <%= HtmlUtil.escapeHtml(request.getAttribute("pendingCount") == null
                         ? 0
-                        : request.getAttribute("pendingCount") %>
+                        : request.getAttribute("pendingCount")) %>
             </strong>
             <small>Waiting for approval</small>
         </div>
@@ -44,9 +45,9 @@
         <div class="stat-card">
             <span>Published</span>
             <strong>
-                <%= request.getAttribute("publishedCount") == null
+                <%= HtmlUtil.escapeHtml(request.getAttribute("publishedCount") == null
                         ? 0
-                        : request.getAttribute("publishedCount") %>
+                        : request.getAttribute("publishedCount")) %>
             </strong>
             <small>Approved recipes</small>
         </div>
@@ -54,9 +55,9 @@
         <div class="stat-card">
             <span>Reviews</span>
             <strong>
-                <%= request.getAttribute("reviewCount") == null
+                <%= HtmlUtil.escapeHtml(request.getAttribute("reviewCount") == null
                         ? 0
-                        : request.getAttribute("reviewCount") %>
+                        : request.getAttribute("reviewCount")) %>
             </strong>
             <small>Community feedback</small>
         </div>
@@ -72,22 +73,22 @@
                 <% if (recipes != null) for (Recipe r : recipes) { %>
                     <tr>
                         <td>
-                            <strong><%= r.getTitle() %></strong>
-                            <small><%= r.getCuisine() %></small>
+                            <strong><%= HtmlUtil.escapeHtml(r.getTitle()) %></strong>
+                            <small><%= HtmlUtil.escapeHtml(r.getCuisine()) %></small>
                         </td>
 
                         <td>
-                            <%= r.getAuthorName() %>
+                            <%= HtmlUtil.escapeHtml(r.getAuthorName()) %>
                         </td>
 
                         <td>
-                            <span class="status <%= r.getStatus().name().toLowerCase() %>">
-                                <%= r.getStatus().name() %>
+                            <span class="status <%= HtmlUtil.escapeHtml(r.getStatus().name().toLowerCase()) %>">
+                                <%= HtmlUtil.escapeHtml(r.getStatus().name()) %>
                             </span>
                         </td>
 
                         <td>
-                            <%= r.getViews() %>
+                            <%= HtmlUtil.escapeHtml(r.getViews()) %>
                         </td>
 
                         <td>
@@ -101,7 +102,7 @@
                                     <input
                                             type="hidden"
                                             name="recipeId"
-                                            value="<%= r.getId() %>"
+                                            value="<%= HtmlUtil.escapeHtml(r.getId()) %>"
                                     >
 
                                     <input
@@ -126,7 +127,7 @@
                                     <input
                                             type="hidden"
                                             name="recipeId"
-                                            value="<%= r.getId() %>"
+                                            value="<%= HtmlUtil.escapeHtml(r.getId()) %>"
                                     >
 
                                     <input
@@ -165,7 +166,7 @@
                 <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Account</th><th>Action</th></tr></thead>
                 <tbody>
                 <% if (users != null) for (User u : users) { %>
-                    <tr><td><strong><%= u.getName() %></strong></td><td><%= u.getEmail() %></td><td><span class="role-badge"><%= u.getRole().name() %></span></td><td><%= u.isActive() ? "Active" : "Disabled" %></td><td><button class="text-btn">Edit</button></td></tr>
+                    <tr><td><strong><%= HtmlUtil.escapeHtml(u.getName()) %></strong></td><td><%= HtmlUtil.escapeHtml(u.getEmail()) %></td><td><span class="role-badge"><%= HtmlUtil.escapeHtml(u.getRole().name()) %></span></td><td><%= HtmlUtil.escapeHtml(u.isActive() ? "Active" : "Disabled") %></td><td><button class="text-btn">Edit</button></td></tr>
                 <% } %>
                 </tbody>
             </table>

@@ -2,6 +2,7 @@ package com.recipehub.dao;
 
 import com.recipehub.model.Difficulty;
 import com.recipehub.model.Recipe;
+import com.recipehub.model.RecipeSortOption;
 import com.recipehub.model.RecipeStatus;
 import com.recipehub.util.DBConnection;
 
@@ -25,28 +26,84 @@ public class RecipeDAO implements CrudDAO<Recipe> {
         }
     }
 
+    /**
+     * Backward-compatible method used by existing application components.
+     */
     public List<Recipe> findApproved(String search, String cuisine) throws SQLException {
-        String sql = "SELECT r.*, u.name AS author_name, COALESCE(AVG(rv.rating),0) AS avg_rating " +
+        return findApproved(search, cuisine, "", null, RecipeSortOption.NEWEST);
+    }
+
+    /**
+     * Finds approved recipes using optional search, cuisine, difficulty and
+     * maximum total-time filters, with a whitelisted ordering option.
+     */
+    public List<Recipe> findApproved(
+            String search,
+            String cuisine,
+            String difficulty,
+            Integer maxTotalMinutes,
+            RecipeSortOption sortOption
+    ) throws SQLException {
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT r.*, u.name AS author_name, " +
+                "COALESCE(AVG(rv.rating),0) AS avg_rating " +
                 "FROM recipes r JOIN users u ON u.id=r.author_id " +
                 "LEFT JOIN reviews rv ON rv.recipe_id=r.id " +
-                "WHERE r.status='APPROVED' AND (?='' OR r.title LIKE ? OR r.description LIKE ? OR r.cuisine LIKE ?) " +
-                "AND (?='' OR r.cuisine=?) GROUP BY r.id ORDER BY r.created_at DESC";
+                "WHERE r.status='APPROVED' "
+        );
+
+        List<Object> parameters = new ArrayList<>();
+
+        String searchTerm = search == null ? "" : search.trim();
+        if (!searchTerm.isEmpty()) {
+            sql.append("AND (r.title LIKE ? OR r.description LIKE ? OR r.cuisine LIKE ?) ");
+            String like = "%" + searchTerm + "%";
+            parameters.add(like);
+            parameters.add(like);
+            parameters.add(like);
+        }
+
+        String selectedCuisine = cuisine == null ? "" : cuisine.trim();
+        if (!selectedCuisine.isEmpty()) {
+            sql.append("AND r.cuisine = ? ");
+            parameters.add(selectedCuisine);
+        }
+
+        String selectedDifficulty = difficulty == null ? "" : difficulty.trim();
+        if (!selectedDifficulty.isEmpty()) {
+            sql.append("AND r.difficulty = ? ");
+            parameters.add(selectedDifficulty);
+        }
+
+        if (maxTotalMinutes != null) {
+            sql.append("AND (r.prep_minutes + r.cook_minutes) <= ? ");
+            parameters.add(maxTotalMinutes);
+        }
+
+        RecipeSortOption safeSort = sortOption == null
+                ? RecipeSortOption.NEWEST
+                : sortOption;
+
+        sql.append("GROUP BY r.id ORDER BY ")
+                .append(safeSort.getSqlOrderBy());
+
         List<Recipe> recipes = new ArrayList<>();
-        String value = search == null ? "" : search.trim();
+
         try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            String like = "%" + value + "%";
-            ps.setString(1, value);
-            ps.setString(2, like);
-            ps.setString(3, like);
-            ps.setString(4, like);
-            String selectedCuisine = cuisine == null ? "" : cuisine.trim();
-            ps.setString(5, selectedCuisine);
-            ps.setString(6, selectedCuisine);
+             PreparedStatement ps = con.prepareStatement(sql.toString())) {
+
+            for (int i = 0; i < parameters.size(); i++) {
+                ps.setObject(i + 1, parameters.get(i));
+            }
+
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) recipes.add(mapRow(rs));
+                while (rs.next()) {
+                    recipes.add(mapRow(rs));
+                }
             }
         }
+
         return recipes;
     }
 
@@ -119,39 +176,18 @@ public class RecipeDAO implements CrudDAO<Recipe> {
 
     /**
      * Inserts a recipe using an existing database connection.
-     *
-     * This method is intended for multi-table transactions where
-     * the recipe, ingredients and instructions must be committed
-     * together.
+     * This method supports transaction-based multi-table inserts.
      */
-    public int insert(
-            Connection connection,
-            Recipe recipe
-    ) throws SQLException {
-
+    public int insert(Connection connection, Recipe recipe) throws SQLException {
         String sql = """
             INSERT INTO recipes
-                (
-                    author_id,
-                    title,
-                    description,
-                    prep_minutes,
-                    cook_minutes,
-                    servings,
-                    difficulty,
-                    cuisine,
-                    image_url,
-                    status
-                )
+                (author_id, title, description, prep_minutes, cook_minutes,
+                 servings, difficulty, cuisine, image_url, status)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
-        try (PreparedStatement ps =
-                     connection.prepareStatement(
-                             sql,
-                             Statement.RETURN_GENERATED_KEYS
-                     )) {
-
+        try (PreparedStatement ps = connection.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, recipe.getAuthorId());
             ps.setString(2, recipe.getTitle());
             ps.setString(3, recipe.getDescription());
@@ -162,17 +198,12 @@ public class RecipeDAO implements CrudDAO<Recipe> {
             ps.setString(8, recipe.getCuisine());
             ps.setString(9, recipe.getImageUrl());
             ps.setString(10, recipe.getStatus().name());
-
             ps.executeUpdate();
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
-                    return keys.getInt(1);
-                }
+                return keys.next() ? keys.getInt(1) : 0;
             }
         }
-
-        return 0;
     }
 
     @Override

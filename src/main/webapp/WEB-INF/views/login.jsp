@@ -1,3 +1,4 @@
+<%@ page import="com.recipehub.util.HtmlUtil" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +28,7 @@
             <h2>Sign in to RecipeHub</h2>
             <p class="muted">Use one of the demo accounts for the review build.</p>
             <% if (request.getAttribute("error") != null) { %>
-                <div class="alert error"><%= request.getAttribute("error") %></div>
+                <div class="alert error"><%= HtmlUtil.escapeHtml(request.getAttribute("error")) %></div>
             <% } %>
             <form action="${pageContext.request.contextPath}/login" method="post" class="stack-form">
                 <label>Email
@@ -40,9 +41,9 @@
             </form>
             <div class="demo-box">
                 <strong>Demo accounts</strong>
-                <span>Admin: admin@recipehub.local / admin123</span>
-                <span>Contributor: meera@recipehub.local / cook123</span>
-                <span>Explorer: rohan@recipehub.local / explorer123</span>
+                <span>Admin: red@recipehub.local / admin123</span>
+                <span>Contributor: blue@recipehub.local / cook123</span>
+                <span>Explorer: green@recipehub.local / explorer123</span>
             </div>
         </div>
     </section>

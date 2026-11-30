@@ -407,9 +407,9 @@ The seed database provides the following accounts:
 
 | Role        | Email                   | Password      |
 | ----------- | ----------------------- | ------------- |
-| Admin       | `admin@recipehub.local` | `admin123`    |
-| Contributor | `meera@recipehub.local` | `cook123`     |
-| Explorer    | `rohan@recipehub.local` | `explorer123` |
+| Admin       | `red@recipehub.local` | `admin123`    |
+| Contributor | `blue@recipehub.local` | `cook123`     |
+| Explorer    | `green@recipehub.local` | `explorer123` |
 
 These credentials are **demo application accounts**, not database credentials.
 
